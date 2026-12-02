@@ -5,20 +5,17 @@ import {
   Bell,
   Calendar,
   Car,
-  Check,
   Clock,
   Coffee,
-  Copy,
   EyeOff,
-  Github,
   HeartPulse,
   Lock,
+  Mail,
   Moon,
   Shield,
   Smartphone,
   Sparkles,
   Sun,
-  Terminal,
   Wrench,
 } from 'lucide-react';
 import { CircaLogoMark, HalftoneSphere } from './components/CircaVisuals';
@@ -165,7 +162,6 @@ export default function App() {
   });
 
   const [pendingRotationId, setPendingRotationId] = useState<string | undefined>(undefined);
-  const [copiedCmd, setCopiedCmd] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -178,18 +174,6 @@ export default function App() {
     setPendingRotationId(rotationId);
     const el = document.getElementById('planlayici');
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  const copyQuickStart = async () => {
-    try {
-      await navigator.clipboard.writeText(
-        'git clone https://github.com/frknyldz006/circa.git && cd circa && npm install && npx expo start',
-      );
-      setCopiedCmd(true);
-      setTimeout(() => setCopiedCmd(false), 2200);
-    } catch {
-      // ignore
-    }
   };
 
   return (
@@ -212,7 +196,7 @@ export default function App() {
             <a href="#planlayici">Canlı Planlayıcı</a>
             <a href="#ekranlar">Ekranlar</a>
             <a href="#bilim">Gece Protokolü</a>
-            <a href="#basla">Telefonda Dene</a>
+            <a href="#basla">Erken Erişim</a>
           </nav>
 
           <div className="nav-actions">
@@ -265,14 +249,9 @@ export default function App() {
                   <span>Canlı Planlayıcıyı Dene</span>
                   <ArrowRight size={17} />
                 </a>
-                <a
-                  href="https://github.com/frknyldz006/circa"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-ghost"
-                >
-                  <Github size={17} />
-                  <span>GitHub’da İncele</span>
+                <a href="#ekranlar" className="btn btn-ghost">
+                  <Smartphone size={17} />
+                  <span>Ekranları İncele</span>
                 </a>
               </div>
 
@@ -284,7 +263,7 @@ export default function App() {
                   <Bell size={13} /> 7 günlük yerel bildirim
                 </span>
                 <span>
-                  <Smartphone size={13} /> Expo / React Native
+                  <Smartphone size={13} /> iOS &amp; Android · Çevrimdışı
                 </span>
               </div>
             </div>
@@ -435,7 +414,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* HOW TO TRY / DOWNLOAD & TECH */}
+        {/* EARLY ACCESS / RELEASE STATUS */}
         <section id="basla" className="section">
           <div className="container">
             <div className="cta-panel">
@@ -445,41 +424,42 @@ export default function App() {
 
               <div className="cta-grid">
                 <div>
-                  <span className="eyebrow">iOS &amp; ANDROID · AÇIK KAYNAK</span>
+                  <span className="eyebrow">iOS &amp; ANDROID · KAPALI BETA</span>
                   <h2 className="section-title" style={{ marginTop: 8 }}>
-                    CIRCA’yı kendi telefonunda dene.
+                    CIRCA çok yakında App Store ve Google Play’de.
                   </h2>
                   <p className="cta-desc">
-                    CIRCA, Expo &amp; React Native (TypeScript) ile iOS ve Android için geliştirildi.
-                    Açık kaynak kodunu GitHub’dan inceleyebilir veya Expo Go ile dakikalar içinde kendi
-                    telefonunda çalıştırabilirsin.
+                    CIRCA mobil uygulaması şu anda iOS ve Android için kapalı test aşamasında. Mağaza
+                    yayınından önce kapalı beta testine katılmak veya yayınlandığında haberdar olmak
+                    için doğrudan iletişime geçebilirsin.
                   </p>
 
                   <div className="steps-mini">
                     <div>
                       <strong className="tabular">01</strong>
-                      <span>Telefonuna Expo Go kur (App Store / Google Play)</span>
+                      <span>Hemen şimdi yukarıdaki canlı planlayıcıyla kendi nöbet haftanı test et</span>
                     </div>
                     <div>
                       <strong className="tabular">02</strong>
-                      <span>Repoyu indir, bağımlılıkları kur ve sunucuyu başlat</span>
+                      <span>Kapalı beta test erişimi için e-posta gönder (iOS TestFlight / Android)</span>
                     </div>
                     <div>
                       <strong className="tabular">03</strong>
-                      <span>QR kodu okut — nöbet çizelgeni girip planını oluştur</span>
+                      <span>Hesapsız, reklamsız ve %100 cihaz içi uyku planlayıcını kullanmaya başla</span>
                     </div>
                   </div>
 
                   <div className="hero-ctas" style={{ marginTop: 24 }}>
                     <a
-                      href="https://github.com/frknyldz006/circa"
-                      target="_blank"
-                      rel="noreferrer"
+                      href="mailto:frknyldz006@gmail.com?subject=CIRCA%20Kapal%C4%B1%20Beta%20Eri%C5%9Fimi"
                       className="btn btn-primary"
                     >
-                      <Github size={17} />
-                      <span>github.com/frknyldz006/circa</span>
+                      <Mail size={17} />
+                      <span>Erken Erişim İste</span>
                       <ArrowUpRight size={15} />
+                    </a>
+                    <a href="#planlayici" className="btn btn-ghost">
+                      <span>Canlı Planlayıcıya Dön</span>
                     </a>
                   </div>
                 </div>
@@ -488,26 +468,29 @@ export default function App() {
                   <div className="terminal-card">
                     <div className="terminal-head">
                       <span className="terminal-title">
-                        <Terminal size={14} /> Hızlı Başlangıç (Expo Go)
+                        <Smartphone size={14} /> Yayın Durumu · v1.0
                       </span>
-                      <button type="button" className="copy-mini-btn" onClick={copyQuickStart}>
-                        {copiedCmd ? <Check size={13} /> : <Copy size={13} />}
-                        <span>{copiedCmd ? 'Kopyalandı' : 'Kopyala'}</span>
-                      </button>
+                      <span className="status-badge">Kapalı Beta</span>
                     </div>
-                    <pre className="terminal-code">
-{`git clone https://github.com/frknyldz006/circa.git
-cd circa
-npm install
-npx expo start`}
-                    </pre>
+                    <div className="release-list">
+                      <div className="release-row">
+                        <span>iOS (App Store / TestFlight)</span>
+                        <strong>Test aşamasında</strong>
+                      </div>
+                      <div className="release-row">
+                        <span>Android (Google Play)</span>
+                        <strong>Test aşamasında</strong>
+                      </div>
+                      <div className="release-row">
+                        <span>Web Canlı Planlayıcı</span>
+                        <strong style={{ color: 'var(--orange)' }}>Aktif</strong>
+                      </div>
+                    </div>
                     <div className="tech-pills">
-                      <span>Expo 58</span>
-                      <span>React Native</span>
-                      <span>TypeScript</span>
-                      <span>AsyncStorage</span>
-                      <span>Expo Notifications</span>
-                      <span>SVG Dial</span>
+                      <span>%100 Çevrimdışı</span>
+                      <span>Hesap Gerektirmez</span>
+                      <span>7 Günlük Yerel Bildirim</span>
+                      <span>Açık &amp; Koyu Tema</span>
                     </div>
                   </div>
 
@@ -556,11 +539,8 @@ npx expo start`}
             <a href="https://furkanyldz.com" target="_blank" rel="noreferrer">
               furkanyldz.com <ArrowUpRight size={13} />
             </a>
-            <a href="https://github.com/frknyldz006/circa" target="_blank" rel="noreferrer">
-              Uygulama Reposu <ArrowUpRight size={13} />
-            </a>
-            <a href="https://github.com/frknyldz006/circa-website" target="_blank" rel="noreferrer">
-              Web Sitesi Kodu <ArrowUpRight size={13} />
+            <a href="mailto:frknyldz006@gmail.com?subject=CIRCA%20Hakk%C4%B1nda">
+              İletişim <ArrowUpRight size={13} />
             </a>
           </div>
         </div>

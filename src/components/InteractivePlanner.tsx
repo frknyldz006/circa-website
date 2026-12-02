@@ -184,7 +184,7 @@ export const InteractivePlanner: React.FC<InteractivePlannerProps> = ({
             <h2 className="section-title">Kendi nöbet çizelgenle hemen dene.</h2>
           </div>
           <p className="section-sub">
-            Bu simülatör Circa mobil uygulamasının gerçek <code>engine.ts</code> algoritmasını tarayıcında çalıştırır.
+            Bu simülatör CIRCA mobil uygulamasının gerçek sirkadiyen plan motorunu doğrudan tarayıcında çalıştırır.
             Hazır bir nöbet döngüsü seç veya günlere dokunarak kendi haftanı kur.
           </p>
         </div>

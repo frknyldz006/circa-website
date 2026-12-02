@@ -1,6 +1,6 @@
 # CIRCA Website (`circa.furkanyldz.com`)
 
-Vardiyalı çalışanlar için sirkadiyen uyku planlayıcı **[CIRCA](https://github.com/frknyldz006/circa)** mobil uygulamasının resmi tanıtım ve canlı planlayıcı web sitesi.
+Vardiyalı çalışanlar için sirkadiyen uyku planlayıcı **CIRCA** mobil uygulamasının resmi tanıtım ve canlı planlayıcı web sitesi.
 
 ## Özellikler
 

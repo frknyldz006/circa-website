@@ -1938,6 +1938,46 @@ code {
   opacity: 0.82;
 }
 
+.status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(254, 94, 14, 0.18);
+  color: var(--orange);
+}
+
+.release-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 4px 14px;
+}
+
+.release-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  font-size: 13.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.release-row:last-child {
+  border-bottom: none;
+}
+
+.release-row span {
+  opacity: 0.82;
+}
+
+.release-row strong {
+  font-weight: 500;
+}
+
 .terminal-code {
   margin: 0;
   padding: 14px;
